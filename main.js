@@ -23,7 +23,8 @@ const state = {qty:{}, guests:null, name:'', date:'', note:'', cat:'semua'};
 ITEMS.forEach(i => state.qty[i.id] = 0);
 const $ = s => document.querySelector(s);
 const rp = n => 'Rp' + n.toLocaleString('id-ID');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mqReduce = matchMedia('(prefers-reduced-motion: reduce)');
+let reduced = mqReduce.matches;
 const params = new URLSearchParams(location.search);
 
 /* palet persis pecahan video */
@@ -397,47 +398,63 @@ function buildWorld(){
   $('#loading').hidden=true;
 }
 
-/* kamera scrub: hero -> pintu -> interior wide -> dinding belakang pan */
-const camPos=new THREE.CatmullRomCurve3([
-  new THREE.Vector3(0,2.0,26), new THREE.Vector3(0,2.05,16.5),
-  new THREE.Vector3(0,1.95,9), new THREE.Vector3(0,1.9,3.2),
-  new THREE.Vector3(0,2.5,-1.8), new THREE.Vector3(-.6,3.05,-4.6),
-  new THREE.Vector3(-1.7,2.95,-7.6), new THREE.Vector3(-2.3,2.85,-9.8)
-]);
-const camLook=new THREE.CatmullRomCurve3([
-  new THREE.Vector3(0,4.6,0), new THREE.Vector3(0,3.2,0),
-  new THREE.Vector3(0,2.15,-1), new THREE.Vector3(0,1.95,-6),
-  new THREE.Vector3(0,1.75,-11), new THREE.Vector3(.4,1.8,-13),
-  new THREE.Vector3(1.2,2.2,-15.4), new THREE.Vector3(1.4,2.25,-15.5)
-]);
-const captions=[
-  'Depan dapur Nilakandi. Gulir pelan, kameranya masuk.',
-  'Mendekat ke pintu, papan namanya terbaca.',
-  'Lewat kusen pintu, baunya sudah sampai sini.',
-  'Ruang makannya hangat, meja sudah ditata.',
-  'Menyusuri ruangan ke dinding belakang.',
-  'Sampai. Papan menunya ada di bawah.'
+/* kamera scrub: timeline keyframe 5 beat — hero jauh punch-in fasad, pintu,
+   interior wide, dinding belakang, pan kanan. Tiap segmen easeInOut lalu tahan
+   singkat; pose adalah fungsi murni dari p sehingga scrub maju-mundur simetris. */
+const easeInOutCubic = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+const clamp01 = v => Math.min(1,Math.max(0,v));
+const v3 = (x,y,z) => new THREE.Vector3(x,y,z);
+const CAM_POSES = [
+  {pos:v3(0,2.05,26),     look:v3(0,4.5,0)},        // awal: hero jauh, fasad utuh
+  {pos:v3(0,2.15,16.2),   look:v3(0,3.45,.3)},      // beat 0: punch-in fasad
+  {pos:v3(0,1.92,5.0),    look:v3(0,2.05,.6)},      // beat 1: pintu
+  {pos:v3(0,3.05,-.9),    look:v3(0,1.55,-9)},      // beat 2: interior wide
+  {pos:v3(-1.35,2.8,-8.9),look:v3(.9,2.45,-15.5)},  // beat 3: dinding belakang
+  {pos:v3(.55,2.72,-8.1), look:v3(5.6,2.15,-13.6)}  // beat 4: pan kanan
 ];
+const CAM_BEATS = [
+  {dur:1.45, hold:.32, caption:'Depan dapur Nilakandi. Gulir pelan, kameranya masuk.'},
+  {dur:1.30, hold:.26, caption:'Mendekat ke pintu, papan namanya terbaca.'},
+  {dur:1.50, hold:.30, caption:'Lewat kusen pintu, ruang makannya terbuka lebar.'},
+  {dur:1.35, hold:.28, caption:'Menyusuri ruangan ke dinding belakang.'},
+  {dur:1.25, hold:.34, caption:'Pan ke kanan. Papan menunya ada di bawah.'}
+];
+const CAM_TOTAL = CAM_BEATS.reduce((s,b)=>s+b.dur+b.hold,0);
+const _pos=new THREE.Vector3(),_look=new THREE.Vector3();
+function cameraAt(p){
+  let t=p*CAM_TOTAL,i=0;
+  while(i<CAM_BEATS.length-1 && t>CAM_BEATS[i].dur+CAM_BEATS[i].hold){
+    t-=CAM_BEATS[i].dur+CAM_BEATS[i].hold; i++;
+  }
+  const b=CAM_BEATS[i];
+  const k=easeInOutCubic(clamp01(t/b.dur));
+  _pos.lerpVectors(CAM_POSES[i].pos,CAM_POSES[i+1].pos,k);
+  _look.lerpVectors(CAM_POSES[i].look,CAM_POSES[i+1].look,k);
+  return {beat:i,k,holding:t>=b.dur};
+}
 function runwayProgress(){
   if(params.has('p')) return Math.min(1,Math.max(0,parseFloat(params.get('p'))||0));
   const runway=document.querySelector('.runway');
   const total=runway.offsetHeight-innerHeight;
   return Math.min(1,Math.max(0,scrollY/Math.max(1,total)));
 }
-let currentP=0;
-const _pos=new THREE.Vector3(),_look=new THREE.Vector3();
+let currentP=0,lastCaption=-1;
 function applyCamera(p){
   const hero=$('#heroCopy'), cap=$('#caption');
-  const fade=Math.min(1,Math.max(0,(p-.06)/.1));
+  const fade=easeInOutCubic(clamp01((p-.045)/.13));
   hero.style.opacity=1-fade;
   hero.style.transform=`translateY(${-fade*46}px)`;
-  const idx=p<.14?0:p<.3?1:p<.46?2:p<.64?3:p<.84?4:5;
-  if(cap.textContent!==captions[idx])cap.textContent=captions[idx];
-  document.querySelectorAll('.steps span').forEach((s,i)=>s.classList.toggle('on',i===Math.min(2,idx>>1)));
+  const cam=cameraAt(p);
+  if(cam.beat!==lastCaption){
+    cap.textContent=CAM_BEATS[cam.beat].caption;
+    if(lastCaption>=0){cap.classList.remove('swap');void cap.offsetWidth;cap.classList.add('swap');}
+    lastCaption=cam.beat;
+  }
+  document.querySelectorAll('.steps span').forEach((s,i)=>s.classList.toggle('on',i===Math.min(2,cam.beat>>1)));
+  window.__cam={p,beat:cam.beat,k:cam.k,holding:cam.holding,pos:_pos.toArray(),look:_look.toArray()};
   if(!glOK)return;
-  camPos.getPoint(p,_pos); camLook.getPoint(p,_look);
-  /* portrait: mundur sedikit supaya bangunan utuh tidak kepotong */
-  if(camera.aspect<.8 && p<.3) _pos.z += (0.3-p)*7;
+  /* portrait: mundur sedikit saat di luar supaya bangunan utuh tidak kepotong */
+  if(camera.aspect<.8 && _pos.z>4.5) _pos.z+=clamp01((_pos.z-4.5)/14)*2.4;
   camera.position.copy(_pos); camera.lookAt(_look);
 }
 function resize(){
@@ -458,7 +475,7 @@ function tick(now){
   const target=runwayProgress();
   if(reduced||params.has('p')) currentP=target;
   else{
-    currentP+=(target-currentP)*.09;
+    currentP+=(target-currentP)*.16;
     if(Math.abs(target-currentP)<.0004)currentP=target;
   }
   applyCamera(currentP);
@@ -520,9 +537,10 @@ function renderPills(){
     `<button type="button" role="tab" class="pill${state.cat===c.id?' on':''}" data-cat="${c.id}" aria-selected="${state.cat===c.id}">${c.label}</button>`
   ).join('');
 }
+let menuRevealed=false;
 function renderMenu(){
   const list=ITEMS.filter(i=>state.cat==='semua'||i.cat===state.cat);
-  $('#menuGrid').innerHTML=list.map(i=>{
+  $('#menuGrid').innerHTML=list.map((i,idx)=>{
     const q=state.qty[i.id];
     const control=q===0
       ? `<button type="button" class="add-sticker" data-add="${i.id}" aria-label="Tambah ${i.name} ke meja">+</button>`
@@ -531,7 +549,7 @@ function renderMenu(){
            <span class="qty-num" aria-label="Jumlah ${i.name}">${q}</span>
            <button type="button" data-add="${i.id}" aria-label="Tambah ${i.name}">+</button>
          </div>`;
-    return `<article class="dish">
+    return `<article class="dish${menuRevealed||reduced?' in':''}" style="--d:${idx*80}ms">
       <img src="${i.img}" alt="${i.alt}" loading="lazy" style="object-position:${i.pos}${i.zoom?`;transform:scale(${i.zoom})`:``}">
       <div class="scrim"></div>
       <span class="tag">contoh · ilustrasi</span>
@@ -544,11 +562,12 @@ function renderMenu(){
     </article>`;
   }).join('');
 }
+let platesRevealed=false,justLanded=null;
 function renderPlates(){
   const chosen=ITEMS.filter(i=>state.qty[i.id]>0);
   $('#tableEmpty').hidden=chosen.length>0;
   $('#plates').innerHTML=chosen.map((i,idx)=>`
-    <div class="plate" style="animation-delay:${idx*0.13}s">
+    <div class="plate${platesRevealed&&i.id!==justLanded?' settled':''}" style="animation-delay:${i.id===justLanded?0:idx*0.09}s">
       <span class="leaf" aria-hidden="true"></span>
       <span class="cutlery" aria-hidden="true"></span>
       <div class="dish-ring"><img src="${i.img}" alt="${i.alt}" style="object-position:${i.pos}${i.zoom?`;transform:scale(${i.zoom})`:``}"></div>
@@ -585,10 +604,51 @@ function renderReceipt(){
   const msg=message();
   $('#waPreview').value=msg;
   $('#waBtn').href=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
-  $('#totalBarValue').textContent=t.any?totalText(t):'Rp0';
+  animateTotal(t);
+  const badge=$('#mejaBadge');
+  if(badge){badge.hidden=!t.any;badge.textContent=t.count;}
   $('#totalBarSub').textContent=t.any
     ? `${t.count} pilihan${state.guests?` · ${state.guests} tamu`:''}${t.pending?' · tamu belum diisi':''}`
     : 'belum ada pilihan';
+}
+let shownTotal=0,totalAnim=null;
+function animateTotal(t){
+  const el=$('#totalBarValue');
+  const target=t.any?t.total:0;
+  const suffix=t.any&&t.pending?' + belum dihitung':'';
+  if(reduced||shownTotal===target){shownTotal=target;el.textContent=t.any?totalText(t):'Rp0';return;}
+  cancelAnimationFrame(totalAnim);
+  const from=shownTotal,start=performance.now(),dur=550;
+  el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');
+  const step=now=>{
+    const k=Math.min(1,(now-start)/dur),e=1-Math.pow(1-k,3);
+    shownTotal=Math.round(from+(target-from)*e);
+    el.textContent=rp(shownTotal)+suffix;
+    if(k<1)totalAnim=requestAnimationFrame(step);
+    else{shownTotal=target;el.textContent=t.any?totalText(t):'Rp0';}
+  };
+  totalAnim=requestAnimationFrame(step);
+}
+function flyToMeja(fromEl,item){
+  if(reduced||!fromEl)return;
+  const r=fromEl.getBoundingClientRect();
+  const table=$('#tabletop').getBoundingClientRect();
+  const tableVisible=table.top<innerHeight&&table.bottom>0;
+  const dest=tableVisible
+    ? {x:table.left+table.width/2,y:table.top+table.height/2}
+    : (()=>{const b=$('#navMeja').getBoundingClientRect();return{x:b.left+b.width/2,y:b.top+b.height/2};})();
+  const img=document.createElement('img');
+  img.src=item.img;img.className='fly-plate';img.alt='';
+  const size=76;
+  img.style.cssText=`left:${r.left+r.width/2-size/2}px;top:${r.top+r.height/2-size/2}px;width:${size}px;height:${size}px`;
+  document.body.appendChild(img);
+  const dx=dest.x-(r.left+r.width/2),dy=dest.y-(r.top+r.height/2);
+  img.animate([
+    {transform:'translate(0,0) scale(.55) rotate(-8deg)',opacity:1},
+    {transform:`translate(${dx*.55}px,${dy*.55-70}px) scale(1.05) rotate(4deg)`,opacity:1,offset:.55},
+    {transform:`translate(${dx}px,${dy}px) scale(.32) rotate(0deg)`,opacity:.25}
+  ],{duration:680,easing:'cubic-bezier(.2,1.2,.35,1)'}).onfinish=()=>img.remove();
+  setTimeout(()=>img.remove(),900);
 }
 function render(){ renderPills(); renderMenu(); renderPlates(); renderReceipt(); }
 
@@ -605,10 +665,16 @@ document.addEventListener('click',e=>{
   if(cat){state.cat=cat.dataset.cat;renderPills();renderMenu();return;}
   if(chip){setGuests(+chip.dataset.guests);return;}
   if(add){
-    state.qty[add.dataset.add]++;
     const item=ITEMS.find(i=>i.id===add.dataset.add);
+    add.classList.add('pressed');
+    flyToMeja(add,item);
+    state.qty[add.dataset.add]++;
+    justLanded=add.dataset.add;
     render();
+    const badge=$('#mejaBadge');
+    if(badge){badge.classList.remove('pulse');void badge.offsetWidth;badge.classList.add('pulse');}
     toast(`${item.name} mendarat di meja.`);
+    setTimeout(()=>{justLanded=null;},1400);
   }
   else if(minus){state.qty[minus.dataset.minus]=Math.max(0,state.qty[minus.dataset.minus]-1);render();}
   else if(rem){
@@ -639,17 +705,38 @@ $('#copyBtn').addEventListener('click',async()=>{
 });
 
 /* bar total muncul sesudah papan menu, piring mendarat saat meja terlihat */
+function showTotalBar(){
+  const bar=$('#totalBar');
+  if(bar.hidden){bar.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>bar.classList.add('show')));}
+  else bar.classList.add('show');
+}
 const barObserver=new IntersectionObserver(entries=>{
-  for(const en of entries){
-    if(en.target.id==='papan'&&en.isIntersecting)$('#totalBar').hidden=false;
+  for(const en of entries) if(en.isIntersecting)showTotalBar();
+},{threshold:.08});
+barObserver.observe($('#papan'));
+if(scrollY>innerHeight)showTotalBar();
+const menuObserver=new IntersectionObserver(entries=>{
+  for(const en of entries) if(en.isIntersecting){
+    menuRevealed=true;
+    document.querySelectorAll('.dish').forEach(d=>d.classList.add('in'));
   }
 },{threshold:.12});
-barObserver.observe($('#papan'));
-if(scrollY>innerHeight)$('#totalBar').hidden=false;
+menuObserver.observe($('#menuGrid'));
 const plateObserver=new IntersectionObserver(entries=>{
-  for(const en of entries) if(en.isIntersecting) $('#plates').classList.add('landed');
+  for(const en of entries) if(en.isIntersecting){
+    $('#plates').classList.add('landed');
+    setTimeout(()=>{platesRevealed=true;},1600);
+  }
 },{threshold:.25});
 plateObserver.observe($('#tabletop'));
+const receiptObserver=new IntersectionObserver(entries=>{
+  for(const en of entries) if(en.isIntersecting){
+    $('#receiptForm').classList.add('in');
+    document.querySelector('.struk-head').classList.add('in');
+    showTotalBar();
+  }
+},{threshold:.04,rootMargin:'0px 0px -8% 0px'});
+receiptObserver.observe($('#receiptForm'));
 
 /* preset QA */
 if(params.get('state')==='demo'){
@@ -658,9 +745,11 @@ if(params.get('state')==='demo'){
   state.guests=50; state.name='Bu Rina'; state.note='Sambal dipisah';
   $('#guestRange').value=50; $('#guestInput').value=50;
   $('#custName').value=state.name; $('#note').value=state.note;
-  $('#totalBar').hidden=false;
-  $('#plates').classList.add('landed');
+  showTotalBar();
+  $('#plates').classList.add('landed');platesRevealed=true;menuRevealed=true;
+  $('#receiptForm').classList.add('in');document.querySelector('.struk-head').classList.add('in');
 }
+mqReduce.addEventListener?.('change',e=>{reduced=e.matches;if(reduced){document.querySelectorAll('.dish').forEach(d=>d.classList.add('in'));$('#receiptForm').classList.add('in');}});
 if(glOK) buildWorld();
 render();
 if(params.has('p')){

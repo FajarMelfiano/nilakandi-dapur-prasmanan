@@ -6,7 +6,7 @@
 <title>Nilakandi Catering — Masuk Dapur, Susun Meja Prasmanan</title>
 <meta name="description" content="Masuk ke dapur Nilakandi Catering, pilih paket dan lauk dari papan menu, lihat piringnya mendarat di meja prasmanan, lalu kirim struknya ke WhatsApp. Harga dan foto prototipe contoh/ilustrasi.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2746%27 fill=%27%230B3D2E%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2758%27 text-anchor=%27middle%27 fill=%27%23F2B705%27 font-family=%27Georgia%27%3EN%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20270101-mirip3">
+<link rel="stylesheet" href="style.css?v=20270101-animasi">
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -18,7 +18,7 @@
   <a class="brand" href="#depan">Nilakandi</a>
   <nav>
     <a href="#papan">Menu</a>
-    <a href="#meja">Meja</a>
+    <a href="#meja" id="navMeja">Meja<span class="meja-badge" id="mejaBadge" hidden>0</span></a>
     <a href="#struk">Struk</a>
   </nav>
   <a class="nav-pill" href="#papan">Pesan</a>
@@ -134,6 +134,6 @@
 <p class="toast" id="toast" role="status" hidden></p>
 
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js?v=20270101"}}</script>
-<script type="module" src="main.js?v=20270101-mirip3"></script>
+<script type="module" src="main.js?v=20270101-animasi"></script>
 </body>
 </html>

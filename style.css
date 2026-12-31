@@ -223,3 +223,57 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   h1{font-size:2rem}
   .runway{height:640vh}
 }
+
+/* ===== koreografi animasi persis urutan video ===== */
+.caption{transition:opacity .25s ease}
+.caption.swap{animation:captionSwap .45s ease}
+@keyframes captionSwap{0%{opacity:0;transform:translateX(-50%) translateY(10px)}100%{opacity:1;transform:translateX(-50%) translateY(0)}}
+.steps span{transition:all .4s ease}
+.steps span.on{width:44px}
+.pill{transition:background .3s ease,transform .3s cubic-bezier(.2,1.6,.4,1),box-shadow .3s ease}
+.pill.on{transform:scale(1.07)}
+.dish{opacity:0;transform:translateY(46px) scale(.94);transition:opacity .5s ease var(--d,0ms),transform .55s cubic-bezier(.2,1.4,.4,1) var(--d,0ms)}
+.dish.in{opacity:1;transform:none}
+.add-sticker{transition:transform .12s ease,box-shadow .12s ease}
+.add-sticker.pressed{animation:stickerPress .34s ease}
+@keyframes stickerPress{0%{transform:none;box-shadow:5px 5px 0 var(--merah-tua)}35%{transform:translate(4px,4px) scale(.92);box-shadow:1px 1px 0 var(--merah-tua)}70%{transform:translate(-1px,-1px) scale(1.06);box-shadow:6px 6px 0 var(--merah-tua)}100%{transform:none;box-shadow:5px 5px 0 var(--merah-tua)}}
+.qty-sticker button{transition:transform .12s ease}
+.qty-sticker button:active{transform:scale(.88)}
+.nav nav a{position:relative}
+.meja-badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;margin-left:5px;
+  border-radius:999px;background:var(--mustard);color:var(--hijau);font-size:.8rem;font-weight:900;vertical-align:2px}
+.meja-badge[hidden]{display:none}
+.meja-badge.pulse{animation:badgePulse .55s cubic-bezier(.2,1.8,.4,1)}
+@keyframes badgePulse{0%{transform:scale(1)}40%{transform:scale(1.55) rotate(-8deg)}100%{transform:scale(1)}}
+.fly-plate{position:fixed;z-index:40;border-radius:50%;object-fit:cover;pointer-events:none;
+  box-shadow:0 18px 34px rgba(0,0,0,.5);background:var(--krem);padding:4px}
+.plate{opacity:0}
+.plate.settled{opacity:1;transform:none}
+.plates.landed .plate:not(.settled){animation:land .62s cubic-bezier(.2,1.5,.35,1) forwards}
+@keyframes land{
+ 0%{opacity:0;transform:scale(.25) translateY(-64px) rotate(-7deg)}
+ 55%{opacity:1;transform:scale(1.1) translateY(4px) rotate(2deg)}
+ 78%{opacity:1;transform:scale(.95) translateY(-2px) rotate(-1deg)}
+ 100%{opacity:1;transform:scale(1) translateY(0) rotate(0)}}
+.plate .count,.plate .remove{opacity:0;transform:scale(.3)}
+.plate .plate-name{opacity:0;transform:translateY(10px) scale(.85)}
+.plates.landed .plate .count{animation:badgeIn .4s cubic-bezier(.2,1.8,.4,1) .38s forwards}
+.plates.landed .plate .remove{animation:badgeIn .4s cubic-bezier(.2,1.8,.4,1) .46s forwards}
+.plates.landed .plate .plate-name{animation:nameIn .45s cubic-bezier(.2,1.6,.4,1) .52s forwards}
+.plate.settled .count,.plate.settled .remove,.plate.settled .plate-name{opacity:1;transform:none;animation:none}
+@keyframes badgeIn{to{opacity:1;transform:scale(1)}}
+@keyframes nameIn{to{opacity:1;transform:none}}
+.receipt{transform:translateX(-72px);opacity:0;transition:transform .75s cubic-bezier(.2,1.25,.35,1),opacity .55s ease}
+.receipt.in{transform:none;opacity:1}
+.struk-head{transform:translateY(30px);opacity:0;transition:transform .6s ease,opacity .5s ease}
+.struk-head.in{transform:none;opacity:1}
+.total-bar{transform:translateY(160%);transition:transform .6s cubic-bezier(.2,1.4,.35,1)}
+.total-bar.show{transform:none}
+.total-bar-text strong{display:inline-block}
+.total-bar-text strong.bump{animation:totalBump .45s cubic-bezier(.2,1.8,.4,1)}
+@keyframes totalBump{40%{transform:scale(1.14)}}
+@media (prefers-reduced-motion:reduce){
+ .dish,.receipt,.struk-head,.total-bar{opacity:1;transform:none;transition:none}
+ .plate,.plate .count,.plate .remove,.plate .plate-name{opacity:1;transform:none;animation:none}
+ .caption.swap,.add-sticker.pressed,.meja-badge.pulse,.total-bar-text strong.bump{animation:none}
+}
