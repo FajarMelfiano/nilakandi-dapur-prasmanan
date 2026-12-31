@@ -96,6 +96,19 @@ const signTex = canvasTex(640,300,(g,w,h)=>{
   g.fillStyle='#F2B705'; g.font='italic 54px Georgia,serif';
   g.fillText('dapur prasmanan',w/2,228);
 });
+const menuBoardTex = canvasTex(720,520,(g,w,h)=>{
+  g.fillStyle='#0B3D2E'; g.fillRect(0,0,w,h);
+  g.strokeStyle='#F2B705'; g.lineWidth=8; g.strokeRect(20,20,w-40,h-40);
+  g.textAlign='center'; g.fillStyle='#F2B705'; g.font='700 74px Georgia,serif';
+  g.fillText('Papan Menu',w/2,108);
+  g.fillStyle='#B3231B'; g.fillRect(150,136,w-300,10);
+  const rows=[['Prasmanan','Rp45 rb/tamu'],['Nasi Kotak Ayam','Rp25 rb/box'],
+    ['Tumpeng Kuning','Rp350 rb'],['Rendang Sapi','Rp185 rb'],['Sate Ayam','Rp120 rb']];
+  g.font='700 44px Georgia,serif';
+  rows.forEach((r,i)=>{const y=216+i*62;
+    g.textAlign='left'; g.fillStyle='#FFF3D6'; g.fillText(r[0],64,y);
+    g.textAlign='right'; g.fillStyle='#F2B705'; g.fillText(r[1],w-64,y);});
+});
 const glowTex = canvasTex(128,128,(g)=>{
   const gr=g.createRadialGradient(64,64,2,64,64,62);
   gr.addColorStop(0,'rgba(255,214,120,.95)');gr.addColorStop(.4,'rgba(242,183,5,.42)');gr.addColorStop(1,'rgba(242,183,5,0)');
@@ -345,6 +358,10 @@ function buildWorld(){
     const t=texLoader.load(f[0]); t.colorSpace=THREE.SRGBColorSpace;
     plane(g,1.37,.98,new THREE.MeshStandardMaterial({map:t,roughness:.9}),0,0,.06);
   });
+  /* papan menu gelap di dinding belakang, tujuan akhir kamera */
+  const board=new THREE.Group(); board.position.set(-.15,3.02,-15.4); room.add(board);
+  box(board,2.86,2.14,.12,C.kayuGelap,0,0,0,{shadow:true});
+  plane(board,2.66,1.94,new THREE.MeshStandardMaterial({map:menuBoardTex,roughness:.85}),0,0,.08);
   /* lampu enamel hijau menyala */
   lamp(room,-2.5,-4.2,true); lamp(room,2.5,-4.2,false);
   lamp(room,-2.5,-8.6,false); lamp(room,2.5,-8.6,true);
@@ -410,14 +427,14 @@ const CAM_POSES = [
   {pos:v3(0,1.92,5.0),    look:v3(0,2.05,.6)},      // beat 1: pintu
   {pos:v3(0,3.05,-.9),    look:v3(0,1.55,-9)},      // beat 2: interior wide
   {pos:v3(-1.35,2.8,-8.9),look:v3(.9,2.45,-15.5)},  // beat 3: dinding belakang
-  {pos:v3(.55,2.72,-8.1), look:v3(5.6,2.15,-13.6)}  // beat 4: pan kanan
+  {pos:v3(-2.1,2.62,-9.9),look:v3(-.12,2.95,-15.4)} // beat 4: menghadap papan menu
 ];
 const CAM_BEATS = [
   {dur:1.45, hold:.32, caption:'Depan dapur Nilakandi. Gulir pelan, kameranya masuk.'},
   {dur:1.30, hold:.26, caption:'Mendekat ke pintu, papan namanya terbaca.'},
   {dur:1.50, hold:.30, caption:'Lewat kusen pintu, ruang makannya terbuka lebar.'},
   {dur:1.35, hold:.28, caption:'Menyusuri ruangan ke dinding belakang.'},
-  {dur:1.25, hold:.34, caption:'Pan ke kanan. Papan menunya ada di bawah.'}
+  {dur:1.25, hold:.34, caption:'Sampai di papan menu. Gulir lagi, pilih hidangannya.'}
 ];
 const CAM_TOTAL = CAM_BEATS.reduce((s,b)=>s+b.dur+b.hold,0);
 const _pos=new THREE.Vector3(),_look=new THREE.Vector3();
@@ -461,7 +478,7 @@ function resize(){
   if(!glOK)return;
   const mobile=innerWidth<700;
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1:1.5));
-  renderer.setSize(innerWidth,innerHeight);
+  renderer.setSize(innerWidth,innerHeight,false); /* CSS canvas 100lvh, tidak ada sisa biru */
   camera.aspect=innerWidth/innerHeight;
   camera.fov=camera.aspect<.8?64:55;
   camera.updateProjectionMatrix();
