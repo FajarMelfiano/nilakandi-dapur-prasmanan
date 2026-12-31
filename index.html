@@ -3,143 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nilakandi Catering — Masuk Dapur, Susun Meja Prasmanan</title>
-<meta name="description" content="Masuk dapur Nilakandi Catering, susun meja prasmanan acaramu, atur tamu, lalu kirim struknya ke WhatsApp. Harga dan foto pada prototipe ini contoh/ilustrasi.">
-<link rel="stylesheet" href="style.css?v=20261231a">
+<title>Nilakandi Catering — Masuk Dapur 3D, Susun Meja Prasmanan</title>
+<meta name="description" content="Masuk ke dapur 3D Nilakandi Catering, susun meja prasmanan acaramu, atur tamu, lalu kirim struknya ke WhatsApp. Harga dan foto pada prototipe ini contoh/ilustrasi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2746%27 fill=%27%2314532d%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2758%27 text-anchor=%27middle%27 fill=%27%23e8a812%27 font-family=%27Georgia%27%3EN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=20270101-3d1">
 </head>
 <body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="fallbackNote" hidden>
+  <p><strong>Mode hemat perangkat.</strong> Adegan 3D tidak bisa dibuka di perangkat ini, tetapi papan paket, meja, tamu, dan struk di bawah tetap bisa dipakai untuk pesan.</p>
+</div>
 <header class="nav" aria-label="Navigasi utama">
   <a class="brand" href="#depan">Nilakandi</a>
   <nav>
-    <a href="#papan" aria-label="Papan Paket">Papan</a>
-    <a href="#meja" aria-label="Meja Prasmanan">Meja</a>
+    <a href="#papan">Papan</a>
+    <a href="#meja">Meja</a>
     <a href="#struk">Struk</a>
   </nav>
   <a class="nav-wa" href="#struk">WhatsApp</a>
 </header>
 
 <main>
-<!-- ADEGAN 0-2 : panggung ter-pin, kamera scrub -->
-<section class="runway" id="depan" aria-label="Depan dapur Nilakandi, masuk lewat pintu">
-  <div class="stage" id="stage">
-    <!-- Lapisan interior dapur -->
-    <div class="layer layer-interior" id="layerInterior" aria-hidden="true">
-      <svg class="scene-svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Interior dapur Nilakandi">
-        <rect width="800" height="360" fill="#b3372a"/>
-        <rect y="360" width="800" height="110" fill="#14532d"/>
-        <g fill="#1e6b3a"><path d="M0 470 L50 410 L100 470 Z"/><path d="M100 470 L150 410 L200 470 Z"/><path d="M200 470 L250 410 L300 470 Z"/><path d="M300 470 L350 410 L400 470 Z"/><path d="M400 470 L450 410 L500 470 Z"/><path d="M500 470 L550 410 L600 470 Z"/><path d="M600 470 L650 410 L700 470 Z"/><path d="M700 470 L750 410 L800 470 Z"/></g>
-        <g><rect y="470" width="800" height="130" fill="#f7ecd7"/><g fill="#cf4a32" opacity=".85"><rect x="0" y="470" width="100" height="43"/><rect x="200" y="470" width="100" height="43"/><rect x="400" y="470" width="100" height="43"/><rect x="600" y="470" width="100" height="43"/><rect x="100" y="513" width="100" height="43"/><rect x="300" y="513" width="100" height="43"/><rect x="500" y="513" width="100" height="43"/><rect x="700" y="513" width="100" height="43"/><rect x="0" y="556" width="100" height="44"/><rect x="200" y="556" width="100" height="44"/><rect x="400" y="556" width="100" height="44"/><rect x="600" y="556" width="100" height="44"/></g></g>
-        <g><!-- lampu gantung -->
-        <g><line x1="200" y1="0" x2="200" y2="70" stroke="#201914" stroke-width="5"/><path d="M160 110 L200 65 L240 110 Z" fill="#1e6b3a"/><circle cx="200" cy="116" r="12" fill="#e8a812"/>
-        <line x1="600" y1="0" x2="600" y2="70" stroke="#201914" stroke-width="5"/><path d="M560 110 L600 65 L640 110 Z" fill="#1e6b3a"/><circle cx="600" cy="116" r="12" fill="#e8a812"/></g>
-        <!-- jam dinding -->
-        <circle cx="400" cy="120" r="42" fill="#f7ecd7"/><circle cx="400" cy="120" r="42" fill="none" stroke="#6b4226" stroke-width="8"/><line x1="400" y1="120" x2="400" y2="92" stroke="#201914" stroke-width="5" stroke-linecap="round"/><line x1="400" y1="120" x2="420" y2="132" stroke="#201914" stroke-width="5" stroke-linecap="round"/>
-        <!-- rak bumbu -->
-        <g><rect x="56" y="150" width="190" height="14" rx="6" fill="#6b4226"/><rect x="56" y="222" width="190" height="14" rx="6" fill="#6b4226"/>
-        <g><rect x="70" y="112" width="30" height="38" rx="6" fill="#e8a812"/><rect x="110" y="104" width="30" height="46" rx="6" fill="#cf4a32"/><rect x="150" y="116" width="30" height="34" rx="6" fill="#f7ecd7"/><rect x="190" y="108" width="30" height="42" rx="6" fill="#1e6b3a"/>
-        <rect x="72" y="184" width="34" height="38" rx="6" fill="#f7ecd7"/><rect x="116" y="190" width="30" height="32" rx="6" fill="#e8a812"/><rect x="156" y="182" width="34" height="40" rx="6" fill="#6b4226"/><rect x="198" y="188" width="30" height="34" rx="6" fill="#cf4a32"/></g></g>
-        <!-- panci gantung -->
-        <g stroke="#201914" stroke-width="4"><line x1="560" y1="150" x2="560" y2="185"/><line x1="630" y1="150" x2="630" y2="185"/><line x1="700" y1="150" x2="700" y2="185"/></g>
-        <g fill="#8a8f94"><circle cx="560" cy="212" r="28"/><circle cx="630" cy="206" r="23"/><ellipse cx="700" cy="210" rx="34" ry="20"/></g>
-        <g fill="#6f7479"><circle cx="560" cy="212" r="19"/><circle cx="630" cy="206" r="15"/></g>
-        <!-- kompor + panci besar beruap -->
-        <g><rect x="60" y="392" width="220" height="96" rx="10" fill="#201914"/><rect x="60" y="392" width="220" height="20" rx="10" fill="#3a2d24"/>
-        <circle cx="115" cy="452" r="15" fill="#cf4a32"/><circle cx="170" cy="452" r="15" fill="#e8a812"/><circle cx="225" cy="452" r="15" fill="#cf4a32"/>
-        <path d="M92 392 L102 322 L238 322 L248 392 Z" fill="#9aa0a5"/><ellipse cx="170" cy="322" rx="68" ry="14" fill="#c8ccd0"/><ellipse cx="170" cy="320" rx="54" ry="10" fill="#f7ecd7"/>
-        <g class="steam" fill="none" stroke="#fff8ea" stroke-width="7" stroke-linecap="round" opacity=".85"><path d="M135 300 q-12 -22 0 -40 q12 -18 0 -36"/><path d="M172 302 q-12 -22 0 -40 q12 -18 0 -36"/><path d="M208 300 q-12 -22 0 -40 q12 -18 0 -36"/></g></g>
-        <!-- meja saji + tampah -->
-        <g><rect x="430" y="400" width="320" height="26" rx="8" fill="#6b4226"/><rect x="452" y="426" width="22" height="70" fill="#54331d"/><rect x="706" y="426" width="22" height="70" fill="#54331d"/>
-        <ellipse cx="545" cy="398" rx="88" ry="20" fill="#c99a5b"/><path d="M545 398 L512 330 Q545 316 578 330 Z" fill="#e8a812"/><ellipse cx="545" cy="398" rx="88" ry="20" fill="none" stroke="#a97c3f" stroke-width="5"/>
-        <g fill="#b3372a"><circle cx="492" cy="390" r="11"/><circle cx="600" cy="390" r="11"/><circle cx="520" cy="404" r="10"/><circle cx="572" cy="404" r="10"/></g>
-        <g fill="#1e6b3a"><ellipse cx="470" cy="402" rx="20" ry="8"/><ellipse cx="622" cy="402" rx="20" ry="8"/></g>
-        <ellipse cx="690" cy="396" rx="46" ry="13" fill="#f7ecd7"/><path d="M662 392 Q690 362 718 392 Z" fill="#cf4a32"/></g>
-        <!-- daun pisang + cabai melayang -->
-        <g class="float-a"><path d="M330 250 Q390 205 440 238 Q385 272 330 250Z" fill="#1e6b3a"/><path d="M335 248 Q388 232 435 238" fill="none" stroke="#14532d" stroke-width="4"/></g>
-        <g class="float-b"><path d="M318 318 Q352 300 372 330 Q340 352 318 318Z" fill="#b3372a"/><path d="M320 316 Q312 300 326 292" fill="none" stroke="#1e6b3a" stroke-width="6" stroke-linecap="round"/></g>
-        <g class="float-c"><ellipse cx="455" cy="300" rx="26" ry="10" fill="#c99a5b"/><rect x="474" y="272" width="9" height="34" rx="4" fill="#6b4226" transform="rotate(24 478 289)"/></g>
-      </g></svg>
-    </div>
-
-    <!-- Lapisan fasad -->
-    <div class="layer layer-facade" id="layerFacade" aria-hidden="true">
-      <svg class="scene-svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Depan rumah dapur Nilakandi">
-        <rect width="800" height="600" fill="#bfe0ea"/>
-        <g fill="#fff8ea" opacity=".95"><ellipse cx="130" cy="82" rx="78" ry="26"/><ellipse cx="660" cy="64" rx="92" ry="28"/><ellipse cx="420" cy="46" rx="64" ry="20"/></g>
-        <circle cx="712" cy="110" r="36" fill="#e8a812"/>
-        <rect y="470" width="800" height="130" fill="#f7ecd7"/>
-        <g fill="#14532d" opacity=".9"><rect x="0" y="470" width="100" height="43"/><rect x="200" y="470" width="100" height="43"/><rect x="400" y="470" width="100" height="43"/><rect x="600" y="470" width="100" height="43"/><rect x="100" y="513" width="100" height="43"/><rect x="300" y="513" width="100" height="43"/><rect x="500" y="513" width="100" height="43"/><rect x="700" y="513" width="100" height="43"/></g>
-        <g><!-- rumah -->
-        <rect x="150" y="230" width="500" height="252" fill="#1e6b3a"/>
-        <rect x="150" y="230" width="500" height="26" fill="#14532d"/>
-        <path d="M110 238 L400 118 L690 238 Z" fill="#8a4a2b"/>
-        <g stroke="#6b3419" stroke-width="5" opacity=".55"><path d="M180 210 L620 210"/><path d="M240 178 L560 178"/><path d="M305 148 L495 148"/></g>
-        <!-- awning -->
-        <g><path d="M250 300 L550 300 L578 344 L222 344 Z" fill="#f7ecd7"/><g fill="#b3372a"><path d="M292 300 L330 300 L338 344 L292 344 Z"/><path d="M368 300 L406 300 L410 344 L366 344 Z"/><path d="M444 300 L482 300 L482 344 L440 344 Z"/><path d="M516 300 L550 300 L578 344 L514 344 Z"/></g></g>
-        <!-- jendela -->
-        <g><path d="M196 482 L196 386 Q196 352 230 352 Q264 352 264 386 L264 482 Z" fill="#6b4226"/><path d="M206 482 L206 390 Q206 362 230 362 Q254 362 254 390 L254 482 Z" fill="#f2c14e"/><line x1="230" y1="362" x2="230" y2="482" stroke="#6b4226" stroke-width="6"/>
-        <path d="M536 482 L536 386 Q536 352 570 352 Q604 352 604 386 L604 482 Z" fill="#6b4226"/><path d="M546 482 L546 390 Q546 362 570 362 Q594 362 594 390 L594 482 Z" fill="#f2c14e"/><line x1="570" y1="362" x2="570" y2="482" stroke="#6b4226" stroke-width="6"/></g>
-        <!-- pintu terbuka cahaya hangat -->
-        <rect x="338" y="344" width="124" height="138" fill="#54331d"/>
-        <rect x="348" y="354" width="104" height="128" fill="#f6b73c"/>
-        <path d="M348 354 L318 374 L318 482 L348 482 Z" fill="#6b4226"/>
-        <path d="M452 354 L482 374 L482 482 L452 482 Z" fill="#6b4226"/>
-        <g class="steam" fill="none" stroke="#fff8ea" stroke-width="6" stroke-linecap="round" opacity=".9"><path d="M385 430 q-10 -18 0 -32 q10 -14 0 -28"/><path d="M418 430 q-10 -18 0 -32 q10 -14 0 -28"/></g>
-        <!-- papan nama gantung -->
-        <g><line x1="618" y1="252" x2="618" y2="292" stroke="#201914" stroke-width="5"/><rect x="540" y="292" width="196" height="74" rx="14" fill="#201914"/><text x="638" y="326" text-anchor="middle" font-family="Georgia,serif" font-size="27" fill="#f7ecd7">Nilakandi</text><text x="638" y="352" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#e8a812">dapur prasmanan</text></g>
-        <!-- pot tanaman -->
-        <g><path d="M120 482 L136 436 L184 436 L196 482 Z" fill="#b3372a"/><g fill="#1e6b3a"><ellipse cx="158" cy="414" rx="16" ry="34"/><ellipse cx="128" cy="426" rx="13" ry="26" transform="rotate(-24 128 426)"/><ellipse cx="188" cy="426" rx="13" ry="26" transform="rotate(24 188 426)"/></g>
-        <path d="M606 482 L622 436 L670 436 L682 482 Z" fill="#b3372a"/><g fill="#1e6b3a"><ellipse cx="644" cy="414" rx="16" ry="34"/><ellipse cx="614" cy="426" rx="13" ry="26" transform="rotate(-24 614 426)"/><ellipse cx="674" cy="426" rx="13" ry="26" transform="rotate(24 674 426)"/></g></g>
-      </g></svg>
-    </div>
-
-    <!-- Kusen pintu yang dilewati kamera -->
-    <div class="layer layer-door" id="layerDoor" aria-hidden="true">
-      <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
-        <path fill-rule="evenodd" fill="#54331d" d="M0 0 H800 V600 H0 Z M318 130 H482 V600 H318 Z"/>
-        <rect x="300" y="112" width="200" height="26" rx="8" fill="#6b4226"/>
-        <rect x="300" y="112" width="24" height="488" fill="#6b4226"/>
-        <rect x="476" y="112" width="24" height="488" fill="#6b4226"/>
-      </svg>
-    </div>
-
+<section class="runway" id="depan" aria-label="Depan dapur Nilakandi 3D, gulir untuk masuk lewat pintu">
+  <div class="stage">
     <div class="hero-copy" id="heroCopy">
       <p class="eyebrow">Nilakandi Catering · Sidoarjo</p>
       <h1>Pintu dapurnya terbuka, silakan masuk.</h1>
-      <p class="sub">Susun meja prasmanan acaramu dari dapur kami, atur tamunya, struknya terkirim ke WhatsApp.</p>
+      <p class="sub">Gulir pelan: kamera masuk lewat pintu dapur, menyusuri kompor dan papan paket, sampai ke meja prasmanan yang kamu susun sendiri. Struknya terkirim ke WhatsApp.</p>
       <div class="hero-cta">
         <a class="btn btn-main" href="#papan">Lihat papan paket</a>
         <span class="scroll-hint">atau gulir untuk masuk dapur</span>
       </div>
     </div>
-    <p class="caption" id="caption" aria-live="off">Depan dapur Nilakandi. Gulir pelan, kameranya masuk.</p>
-    <div class="steps" aria-hidden="true"><span data-step="0" class="on"></span><span data-step="1"></span><span data-step="2"></span></div>
+    <p class="caption" id="caption">Depan dapur Nilakandi. Gulir pelan, kameranya masuk.</p>
+    <div class="steps" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+    <p class="loading" id="loading">Membuka pintu dapur…</p>
   </div>
 </section>
 
-<!-- ADEGAN 3 : papan paket -->
-<section class="scene scene-board" id="papan" aria-labelledby="judul-papan">
-  <div class="board">
-    <p class="eyebrow light">Di dinding dapur</p>
+<section class="scene" id="papan" aria-labelledby="judul-papan">
+  <div class="board panel">
+    <p class="eyebrow light">Papan tulis di dinding dapur</p>
     <h2 id="judul-papan">Papan paket hari ini</h2>
     <p class="board-note">Harga dan isi di papan ini <strong>contoh prototipe</strong>, foto <strong>ilustrasi</strong>. Harga resmi dan menu final ditanyakan langsung ke Nilakandi lewat WhatsApp.</p>
     <div class="packages" id="packages"></div>
   </div>
 </section>
 
-<!-- ADEGAN 4 : meja prasmanan -->
-<section class="scene scene-table" id="meja" aria-labelledby="judul-meja">
-  <div class="table-wrap">
-    <p class="eyebrow light">Meja saji</p>
+<section class="scene scene-meja" id="meja" aria-labelledby="judul-meja">
+  <div class="meja-panel panel">
+    <p class="eyebrow light">Meja saji panjang</p>
     <h2 id="judul-meja">Meja prasmananmu</h2>
-    <p class="scene-sub">Yang kamu pilih di papan datang ke meja ini sebagai nampan, tampah, dan tumpukan kotak.</p>
-    <div class="table" id="table" aria-live="polite"></div>
+    <p class="scene-sub">Yang kamu pilih di papan datang ke meja 3D ini sebagai nampan, tampah tumpeng, dan tumpukan kotak.</p>
+    <div id="tableList" aria-live="polite"></div>
     <p class="table-total" id="tableTotal"></p>
+    <a class="btn btn-main" href="#tamu">Atur jumlah tamu</a>
   </div>
 </section>
 
-<!-- ADEGAN 5 : atur tamu -->
-<section class="scene scene-guests" id="tamu" aria-labelledby="judul-tamu">
-  <div class="guest-panel">
+<section class="scene scene-tamu" id="tamu" aria-labelledby="judul-tamu">
+  <div class="guest-panel panel">
     <p class="eyebrow">Panel kayu di sisi meja</p>
     <h2 id="judul-tamu">Berapa tamu yang datang?</h2>
     <div class="guest-number"><span id="guestBig">0</span><small>tamu</small></div>
@@ -152,17 +75,16 @@
     </div>
     <p id="guestHelp" class="help">Rentang 0–500 adalah batas antarmuka prototipe, bukan klaim kapasitas dapur.</p>
     <p class="estimate" id="estimate"></p>
+    <a class="btn btn-main" href="#struk">Lihat struknya</a>
   </div>
 </section>
 
-<!-- ADEGAN 6 : struk + WhatsApp -->
-<section class="scene scene-receipt" id="struk" aria-labelledby="judul-struk">
-  <div class="receipt-grid">
+<section class="scene scene-struk" id="struk" aria-labelledby="judul-struk">
+  <div class="receipt-wrap">
     <div class="receipt-side">
       <p class="eyebrow light">Terakhir, struknya</p>
       <h2 id="judul-struk">Struk pesananmu</h2>
-      <p class="scene-sub">Isi nama, tanggal acara, dan catatan. Pratinjau pesan di struk sama persis dengan yang terbuka di WhatsApp; kamu menekan kirim sendiri di aplikasi.</p>
-      <div class="mini-table" id="miniTable" aria-hidden="true"></div>
+      <p class="scene-sub">Isi nama, tanggal acara, dan catatan. Pratinjau pesan sama persis dengan yang terbuka di WhatsApp; kamu menekan kirim sendiri di aplikasi.</p>
     </div>
     <form class="receipt" id="receiptForm" novalidate>
       <h3>Struk Nilakandi</h3>
@@ -174,17 +96,18 @@
       <p class="receipt-total" id="receiptTotal"></p>
       <p class="honest">Harga contoh prototipe. Harga resmi, ketersediaan tanggal, wilayah antar, dan minimal order ditanyakan langsung ke Nilakandi.</p>
       <label class="preview-label" for="waPreview">Pratinjau pesan WhatsApp</label>
-      <textarea id="waPreview" rows="8" readonly></textarea>
+      <textarea id="waPreview" rows="7" readonly></textarea>
       <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
       <p class="wa-fallback">Kalau WhatsApp tidak terbuka, salin pratinjau di atas dan kirim manual ke <strong>0813-3125-1011</strong> (nomor dari mockup lama, dikonfirmasi ulang sebelum publikasi).</p>
     </form>
   </div>
   <footer class="closing">
     <p><strong>Nilakandi Catering</strong> — dapur prasmanan untuk syukuran, pengajian, dan acara keluarga di Sidoarjo.</p>
-    <p class="honest light">Prototipe: harga contoh, foto ilustrasi, belum dikirim ke klien.</p>
+    <p class="honest light">Prototipe 3D: harga contoh, foto ilustrasi, belum dikirim ke klien.</p>
   </footer>
 </section>
 </main>
-<script src="app.js?v=20261231a"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js?v=20270101"}}</script>
+<script type="module" src="main.js?v=20270101-3d1"></script>
 </body>
 </html>
