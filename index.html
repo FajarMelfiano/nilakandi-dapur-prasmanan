@@ -3,111 +3,137 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nilakandi Catering — Masuk Dapur 3D, Susun Meja Prasmanan</title>
-<meta name="description" content="Masuk ke dapur 3D Nilakandi Catering, susun meja prasmanan acaramu, atur tamu, lalu kirim struknya ke WhatsApp. Harga dan foto pada prototipe ini contoh/ilustrasi.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2746%27 fill=%27%2314532d%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2758%27 text-anchor=%27middle%27 fill=%27%23e8a812%27 font-family=%27Georgia%27%3EN%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20270101-3d1">
+<title>Nilakandi Catering — Masuk Dapur, Susun Meja Prasmanan</title>
+<meta name="description" content="Masuk ke dapur Nilakandi Catering, pilih paket dan lauk dari papan menu, lihat piringnya mendarat di meja prasmanan, lalu kirim struknya ke WhatsApp. Harga dan foto prototipe contoh/ilustrasi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2746%27 fill=%27%230B3D2E%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2758%27 text-anchor=%27middle%27 fill=%27%23F2B705%27 font-family=%27Georgia%27%3EN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=20270101-mirip3">
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="fallbackNote" hidden>
-  <p><strong>Mode hemat perangkat.</strong> Adegan 3D tidak bisa dibuka di perangkat ini, tetapi papan paket, meja, tamu, dan struk di bawah tetap bisa dipakai untuk pesan.</p>
+  <p><strong>Mode hemat perangkat.</strong> Adegan 3D tidak bisa dibuka di perangkat ini, tetapi papan menu, meja, dan struk di bawah tetap bisa dipakai untuk pesan.</p>
 </div>
+
 <header class="nav" aria-label="Navigasi utama">
   <a class="brand" href="#depan">Nilakandi</a>
   <nav>
-    <a href="#papan">Papan</a>
+    <a href="#papan">Menu</a>
     <a href="#meja">Meja</a>
     <a href="#struk">Struk</a>
   </nav>
-  <a class="nav-wa" href="#struk">WhatsApp</a>
+  <a class="nav-pill" href="#papan">Pesan</a>
 </header>
 
 <main>
-<section class="runway" id="depan" aria-label="Depan dapur Nilakandi 3D, gulir untuk masuk lewat pintu">
+<!-- Adegan 1-3: hero, interior, dinding belakang (kamera scrub di-pin) -->
+<section class="runway" id="depan" aria-label="Depan dapur Nilakandi, gulir untuk masuk lewat pintu">
   <div class="stage">
     <div class="hero-copy" id="heroCopy">
       <p class="eyebrow">Nilakandi Catering · Sidoarjo</p>
-      <h1>Pintu dapurnya terbuka, silakan masuk.</h1>
-      <p class="sub">Gulir pelan: kamera masuk lewat pintu dapur, menyusuri kompor dan papan paket, sampai ke meja prasmanan yang kamu susun sendiri. Struknya terkirim ke WhatsApp.</p>
-      <div class="hero-cta">
-        <a class="btn btn-main" href="#papan">Lihat papan paket</a>
-        <span class="scroll-hint">atau gulir untuk masuk dapur</span>
-      </div>
+      <h1>Dapur prasmanan<br>untuk acaramu.</h1>
+      <p class="sub">Gulir pelan, masuk lewat pintunya.</p>
     </div>
     <p class="caption" id="caption">Depan dapur Nilakandi. Gulir pelan, kameranya masuk.</p>
-    <div class="steps" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+    <div class="steps" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
     <p class="loading" id="loading">Membuka pintu dapur…</p>
   </div>
 </section>
 
-<section class="scene" id="papan" aria-labelledby="judul-papan">
-  <div class="board panel">
-    <p class="eyebrow light">Papan tulis di dinding dapur</p>
-    <h2 id="judul-papan">Papan paket hari ini</h2>
-    <p class="board-note">Harga dan isi di papan ini <strong>contoh prototipe</strong>, foto <strong>ilustrasi</strong>. Harga resmi dan menu final ditanyakan langsung ke Nilakandi lewat WhatsApp.</p>
-    <div class="packages" id="packages"></div>
+<!-- Adegan 4: papan menu -->
+<section class="scene scene-menu" id="papan" aria-labelledby="judul-papan">
+  <div class="menu-head">
+    <p class="eyebrow dark">Papan menu hari ini</p>
+    <h2 id="judul-papan">Pilih yang mendarat<br>di mejamu.</h2>
+    <p class="menu-note">Harga <strong>contoh prototipe</strong>, foto <strong>ilustrasi</strong>. Ketuk tombol kuning, piringnya langsung datang ke meja prasmanan di bawah.</p>
   </div>
+  <div class="pills" id="pills" role="tablist" aria-label="Kategori menu"></div>
+  <div class="menu-grid" id="menuGrid"></div>
+  <p class="menu-foot">Harga resmi, menu final, dan ketersediaan tanggal ditanyakan langsung ke Nilakandi lewat WhatsApp.</p>
 </section>
 
+<!-- Adegan 5: meja top-down -->
 <section class="scene scene-meja" id="meja" aria-labelledby="judul-meja">
-  <div class="meja-panel panel">
-    <p class="eyebrow light">Meja saji panjang</p>
-    <h2 id="judul-meja">Meja prasmananmu</h2>
-    <p class="scene-sub">Yang kamu pilih di papan datang ke meja 3D ini sebagai nampan, tampah tumpeng, dan tumpukan kotak.</p>
-    <div id="tableList" aria-live="polite"></div>
-    <p class="table-total" id="tableTotal"></p>
-    <a class="btn btn-main" href="#tamu">Atur jumlah tamu</a>
+  <div class="meja-head">
+    <p class="eyebrow light">Meja prasmananmu</p>
+    <h2 id="judul-meja">Sudah mendarat<br>di meja.</h2>
   </div>
+  <div class="tabletop" id="tabletop" aria-live="polite">
+    <div class="chair chair-top" aria-hidden="true"></div>
+    <div class="chair chair-bottom" aria-hidden="true"></div>
+    <div class="runner" aria-hidden="true"></div>
+    <div class="plates" id="plates"></div>
+    <p class="table-empty" id="tableEmpty">Mejanya masih kosong.<br><span>Pilih dari papan menu, piringnya mendarat di sini.</span></p>
+  </div>
+  <p class="table-total" id="tableTotal"></p>
+  <a class="btn btn-mustard" href="#struk">Lanjut ke struk</a>
 </section>
 
-<section class="scene scene-tamu" id="tamu" aria-labelledby="judul-tamu">
-  <div class="guest-panel panel">
-    <p class="eyebrow">Panel kayu di sisi meja</p>
-    <h2 id="judul-tamu">Berapa tamu yang datang?</h2>
-    <div class="guest-number"><span id="guestBig">0</span><small>tamu</small></div>
-    <label class="slider-label" for="guestRange">Geser jumlah tamu</label>
-    <input type="range" id="guestRange" min="0" max="500" step="5" value="0" aria-describedby="guestHelp">
-    <div class="guest-input-row">
-      <button type="button" class="round-btn" id="guestMinus" aria-label="Kurangi tamu 5">−</button>
-      <label>Angka persis <input type="number" id="guestInput" min="0" max="500" step="1" inputmode="numeric" placeholder="0"></label>
-      <button type="button" class="round-btn" id="guestPlus" aria-label="Tambah tamu 5">+</button>
-    </div>
-    <p id="guestHelp" class="help">Rentang 0–500 adalah batas antarmuka prototipe, bukan klaim kapasitas dapur.</p>
-    <p class="estimate" id="estimate"></p>
-    <a class="btn btn-main" href="#struk">Lihat struknya</a>
-  </div>
-</section>
-
+<!-- Adegan 6: panel struk merah -->
 <section class="scene scene-struk" id="struk" aria-labelledby="judul-struk">
-  <div class="receipt-wrap">
-    <div class="receipt-side">
-      <p class="eyebrow light">Terakhir, struknya</p>
-      <h2 id="judul-struk">Struk pesananmu</h2>
-      <p class="scene-sub">Isi nama, tanggal acara, dan catatan. Pratinjau pesan sama persis dengan yang terbuka di WhatsApp; kamu menekan kirim sendiri di aplikasi.</p>
-    </div>
-    <form class="receipt" id="receiptForm" novalidate>
+  <div class="struk-head">
+    <p class="eyebrow light">Terakhir</p>
+    <h2 id="judul-struk">Struk pesananmu.</h2>
+  </div>
+  <form class="receipt" id="receiptForm" novalidate>
+    <div class="receipt-top">
       <h3>Struk Nilakandi</h3>
-      <label>Nama Anda <input type="text" id="custName" autocomplete="name" maxlength="60" placeholder="mis. Bu Rina"></label>
+      <span class="receipt-badge">contoh</span>
+    </div>
+    <div class="receipt-lines" id="receiptLines"></div>
+
+    <div class="guest-block">
+      <div class="guest-row">
+        <label for="guestRange">Jumlah tamu</label>
+        <span class="guest-num"><span id="guestBig">0</span> tamu</span>
+      </div>
+      <input type="range" id="guestRange" min="0" max="500" step="5" value="0" aria-describedby="guestHelp">
+      <div class="guest-chips">
+        <button type="button" data-guests="25">25</button>
+        <button type="button" data-guests="50">50</button>
+        <button type="button" data-guests="100">100</button>
+        <button type="button" data-guests="200">200</button>
+        <label class="guest-exact">persis <input type="number" id="guestInput" min="0" max="500" step="1" inputmode="numeric" placeholder="0"></label>
+      </div>
+      <p id="guestHelp" class="help">Rentang 0–500 batas antarmuka prototipe, bukan klaim kapasitas dapur.</p>
+    </div>
+
+    <div class="fields">
+      <label>Nama <input type="text" id="custName" autocomplete="name" maxlength="60" placeholder="mis. Bu Rina"></label>
       <label>Tanggal acara <input type="date" id="eventDate"></label>
       <p class="field-error" id="dateError" role="alert" hidden>Tanggal acara sudah lewat, pilih tanggal lain ya.</p>
-      <label>Catatan <textarea id="note" rows="2" maxlength="300" placeholder="Misalnya sambal dipisah, tidak terlalu pedas"></textarea></label>
-      <div class="receipt-lines" id="receiptLines"></div>
-      <p class="receipt-total" id="receiptTotal"></p>
-      <p class="honest">Harga contoh prototipe. Harga resmi, ketersediaan tanggal, wilayah antar, dan minimal order ditanyakan langsung ke Nilakandi.</p>
-      <label class="preview-label" for="waPreview">Pratinjau pesan WhatsApp</label>
-      <textarea id="waPreview" rows="7" readonly></textarea>
+      <label>Catatan <input type="text" id="note" maxlength="300" placeholder="Misalnya sambal dipisah"></label>
+    </div>
+
+    <p class="receipt-total" id="receiptTotal"></p>
+    <p class="honest">Harga contoh prototipe. Harga resmi, wilayah antar, dan minimal order ditanyakan langsung ke Nilakandi. Kamu menekan kirim sendiri di WhatsApp.</p>
+    <details class="preview-box">
+      <summary>Pratinjau pesan WhatsApp</summary>
+      <textarea id="waPreview" rows="7" readonly aria-label="Pratinjau pesan WhatsApp"></textarea>
+      <p class="wa-fallback">Kalau WhatsApp tidak terbuka, salin pratinjau ini dan kirim manual ke <strong>0813-3125-1011</strong> (nomor mockup lama, dikonfirmasi ulang sebelum publikasi).</p>
+    </details>
+    <div class="receipt-actions">
       <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
-      <p class="wa-fallback">Kalau WhatsApp tidak terbuka, salin pratinjau di atas dan kirim manual ke <strong>0813-3125-1011</strong> (nomor dari mockup lama, dikonfirmasi ulang sebelum publikasi).</p>
-    </form>
-  </div>
+      <button type="button" class="btn btn-cream" id="copyBtn">Salin pesan</button>
+    </div>
+  </form>
   <footer class="closing">
     <p><strong>Nilakandi Catering</strong> — dapur prasmanan untuk syukuran, pengajian, dan acara keluarga di Sidoarjo.</p>
-    <p class="honest light">Prototipe 3D: harga contoh, foto ilustrasi, belum dikirim ke klien.</p>
+    <p class="honest light">Prototipe: harga contoh, foto ilustrasi, belum dikirim ke klien.</p>
   </footer>
 </section>
 </main>
+
+<div class="total-bar" id="totalBar" hidden>
+  <div class="total-bar-text">
+    <span class="total-bar-label">Total contoh</span>
+    <strong id="totalBarValue">Rp0</strong>
+    <span class="total-bar-sub" id="totalBarSub"></span>
+  </div>
+  <a class="total-bar-btn" href="#struk">Struk</a>
+</div>
+<p class="toast" id="toast" role="status" hidden></p>
+
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js?v=20270101"}}</script>
-<script type="module" src="main.js?v=20270101-3d1"></script>
+<script type="module" src="main.js?v=20270101-mirip3"></script>
 </body>
 </html>
